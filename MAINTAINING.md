@@ -116,7 +116,7 @@ one is something that goes and reads it.** Below is every category, what was liv
 | Rulesets | none, and the organization is below the plan that offers them | nowhere | nothing |
 | Webhooks | none | nowhere | nothing |
 | Deploy keys | none | nowhere | nothing |
-| Scheduled workflows | one cron, and the workflow is `active` | one `cron:` line in `audit.yml` | nothing |
+| Scheduled workflows | three crons, and each workflow is `active` | the `cron:` lines in `audit.yml`, `watch-submission-health.yml` and `block-drain.yml` | nothing |
 
 **What separates the covered rows from the rest is one property of the endpoint, and it is
 not effort.** Every environment endpoint answers an anonymous request on a public repository,
@@ -161,8 +161,8 @@ a build that fails obscurely into one that names the missing setting.
 
 **One row cannot be covered from inside this repository at all, and the reason is worth
 stating rather than filing as work.** GitHub disables a scheduled workflow after sixty days
-without repository activity. `audit.yml` carries the only `cron:` here, and every live-versus-
-declared check described above runs inside it — so the job that would report the schedule
+without repository activity. Every live-versus-declared check described above runs inside
+`audit.yml` — so the job that would report the schedule
 having been disabled is the job that would not be running. `GET /actions/workflows` answers
 anonymously and reports `active` today, so the reading is free; the reader is the problem. A
 check on the pull-request path could make it, and that path is deliberately reserved for
@@ -243,7 +243,7 @@ slower than every marked test but two.
 
 Wherever the exclusion is used it belongs on the command line and nowhere else: written into
 `addopts` it would make the standard command quietly run less than it claims, and
-`tests/test_suite_budget.py` fails if anyone tries.
+`tests/test_suite_grouping.py` fails if anyone tries.
 
 `ruff check .` respects `.gitignore`, so a file listed there is never linted by the
 standard command. Three Phase 3 files were ignored for a while — `phase3_evidence.py`,

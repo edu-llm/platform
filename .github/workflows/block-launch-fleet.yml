@@ -3,9 +3,9 @@ name: "Block: launch the fleet"
 # The one dispatch that spends a capacity block, run once by whoever bought it, on the morning
 # the window opens.
 #
-# WHY THERE IS NO AWS BATCH ANYWHERE IN THIS FILE. Everything else this repository does with a
-# capacity block goes through `infra/batch-capacity-block.yaml`: a launch template, a
-# single-zone compute environment and a queue. That shape is right when the platform is
+# WHY THERE IS NO AWS BATCH ANYWHERE IN THIS FILE. The obvious way to use a capacity block is
+# through Batch: a launch template, a single-zone compute environment and a queue. That shape
+# is right when the platform is
 # scheduling work onto the block. It is the wrong shape for this one. The block is eight
 # machines in a region that carries no platform infrastructure at all -- no compute
 # environment, no queue, no job definition, no ECR repository, no admission validator -- and
