@@ -19,7 +19,7 @@ remedy, citing the private overview by path. So the leak was not only uncaught, 
 taught. That is the specific thing a test fixes and a paragraph cannot.
 
 **IT ALSO CATCHES A HOME DIRECTORY, WHICH IS THE SAME BUG WEARING DIFFERENT CLOTHES AND COSTS
-MORE.** ``tests/test_checkpoint_shape_agreement.py`` located a sibling checkout at an absolute
+MORE.** A since-deleted checkpoint-shape test located a sibling checkout at an absolute
 path under one person's home directory. It leaked who wrote it, and it made both checks in
 that file skip on every machine except that one -- while printing the same sentence they print
 when the checkout is genuinely absent, so the skip read as "you do not have OLMo-core" rather
